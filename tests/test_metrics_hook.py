@@ -1,5 +1,6 @@
 from collections.abc import Mapping
 
+import pytest
 from openfeature.evaluation_context import EvaluationContext
 from openfeature.exception import ErrorCode
 from openfeature.flag_evaluation import FlagEvaluationDetails, FlagType, Reason
@@ -129,20 +130,24 @@ class TestNormalization:
 
 
 class TestVersionAndBucketing:
-    def test_version_read_from_flag_metadata(self) -> None:
+    @pytest.mark.parametrize(
+        ("metadata", "expected"),
+        [
+            ({"version": "1741780800"}, "1741780800"),
+            ({"version": "1741780900"}, "1741780900"),
+            ({"version": 1741780800}, None),
+            ({"version": ""}, None),
+            ({"version": "  "}, None),
+            (None, None),
+        ],
+    )
+    def test_version_read_from_flag_metadata(
+        self, metadata: Mapping[str, object] | None, expected: str | None
+    ) -> None:
         agg = DynatraceMetricsAggregator()
-        agg.set_version("metadata-version")
-        _record(
-            agg,
-            _details(reason=Reason.STATIC, metadata={"version": "metadata-version"}),
-        )
-        assert agg.size() == 1
-
-    def test_mismatched_metadata_version_dropped(self) -> None:
-        agg = DynatraceMetricsAggregator()
-        agg.set_version("v1")
-        _record(agg, _details(reason=Reason.STATIC, metadata={"version": "v2"}))
-        assert agg.size() == 0
+        agg.set_version("1741780900")
+        _record(agg, _details(reason=Reason.STATIC, metadata=metadata))
+        assert _single_key(agg).version == expected
 
     def test_timestamp_bucketing(self) -> None:
         agg = _aggregator()

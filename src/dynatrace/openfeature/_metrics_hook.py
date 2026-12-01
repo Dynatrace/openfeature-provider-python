@@ -114,7 +114,7 @@ class DynatraceMetricsHook(Hook):
         if not metadata:
             return None
         value = metadata.get(_VERSION_METADATA_KEY)
-        return value if isinstance(value, str) else None
+        return value if isinstance(value, str) and value.strip() else None
 
     def _current_timestamp_bucket_sec(self) -> int:
         epoch_sec = int(self._clock())
