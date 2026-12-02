@@ -50,7 +50,9 @@ class TestPayload:
     def test_documented_json_shape(self) -> None:
         evaluations = {
             "header-redesign": {
-                EvaluationMetricKey("control", "targeting_match", None, 1741780820): 1
+                EvaluationMetricKey(
+                    "control", "targeting_match", None, 1741780820, "1741780700"
+                ): 1
             },
             "deleted-flag": {
                 EvaluationMetricKey(
@@ -72,10 +74,12 @@ class TestPayload:
             "evaluationReason": "targeting_match",
             "timestampSec": 1741780820,
             "count": 1,
+            "version": "1741780700",
         }
-        # errorCode present only when non-null.
+        # errorCode and version present only when non-null
         assert "errorCode" not in by_flag["header-redesign"]
         assert by_flag["deleted-flag"]["errorCode"] == "flag_not_found"
+        assert "version" not in by_flag["deleted-flag"]
 
 
 class TestDelivery:

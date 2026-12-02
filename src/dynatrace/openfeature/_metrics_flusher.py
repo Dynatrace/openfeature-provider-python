@@ -43,6 +43,8 @@ def build_payload(
                 entry["errorCode"] = key.error_code
             entry["timestampSec"] = key.timestamp_sec
             entry["count"] = count
+            if key.version is not None:
+                entry["version"] = key.version
             evals.append(entry)
     root = {
         "version": version,

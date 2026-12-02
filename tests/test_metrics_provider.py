@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pytest
@@ -128,6 +129,27 @@ class TestEndToEnd:
             # The provider hook ran via the SDK and recorded into the aggregator.
             batch = provider._metrics_aggregator.drain()
             assert "my-bool-flag" in batch.evaluations
+        finally:
+            provider.shutdown()
+            api.clear_providers()
+
+    @rsps_lib.activate
+    def test_batch_carries_set_version_and_record_carries_flag_version(
+        self,
+    ) -> None:
+        config = json.loads(_V1)
+        config["flags"]["my-bool-flag"]["metadata"] = {"version": "1741780700"}
+        rsps_lib.add(rsps_lib.GET, _CDN_URL, body=json.dumps(config), status=200)
+        provider = _provider()
+        api.set_provider(provider)
+        provider.initialize()
+        try:
+            api.get_client().get_boolean_value("my-bool-flag", False)
+            batch = provider._metrics_aggregator.drain()
+            # flag metadata overrides set metadata on resolve; batch keeps the set version
+            assert batch.version == "1741780800"
+            [key] = batch.evaluations["my-bool-flag"]
+            assert key.version == "1741780700"
         finally:
             provider.shutdown()
             api.clear_providers()

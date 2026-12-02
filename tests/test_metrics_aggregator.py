@@ -41,25 +41,27 @@ class TestRecord:
         assert agg.size() == 0
         assert agg.drain().is_empty
 
-    def test_version_mismatch_dropped(self) -> None:
-        agg = _agg(version="v1")
-        agg.record("flag-a", "control", "static", None, 10, evaluation_version="v2")
-        assert agg.size() == 0
-
-    def test_version_mismatch_dropped_even_when_map_empty(self) -> None:
-        agg = _agg(version="v1")
-        agg.record("flag-a", "control", "static", None, 10, evaluation_version="other")
-        assert agg.drain().is_empty
-
-    def test_matching_version_recorded(self) -> None:
-        agg = _agg(version="v1")
-        agg.record("flag-a", "control", "static", None, 10, evaluation_version="v1")
-        assert agg.size() == 1
-
-    def test_null_evaluation_version_always_accepted(self) -> None:
-        agg = _agg(version="v1")
-        agg.record("flag-a", "control", "static", None, 10, evaluation_version=None)
-        assert agg.size() == 1
+    def test_keys_records_by_evaluation_version_regardless_of_set_version(
+        self,
+    ) -> None:
+        agg = _agg(version="1741780900")
+        for evaluation_version in ["1741780800", "1741780900", "1741780900", None]:
+            agg.record(
+                "flag-a",
+                "on",
+                "static",
+                None,
+                10,
+                evaluation_version=evaluation_version,
+            )
+        # no evaluation is dropped for differing from the set version
+        assert agg.drain().evaluations == {
+            "flag-a": {
+                EvaluationMetricKey("on", "static", None, 10, "1741780800"): 1,
+                EvaluationMetricKey("on", "static", None, 10, "1741780900"): 2,
+                EvaluationMetricKey("on", "static", None, 10, None): 1,
+            }
+        }
 
 
 class TestHardCap:

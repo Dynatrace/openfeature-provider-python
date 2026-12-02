@@ -23,6 +23,7 @@ class EvaluationMetricKey(typing.NamedTuple):
     reason: str
     error_code: str | None
     timestamp_sec: int
+    version: str | None = None
 
 
 # Two-level live map: {flag_key: {dimension_key: count}}.
@@ -84,21 +85,21 @@ class DynatraceMetricsAggregator:
                     flag_key,
                 )
                 return
-            if evaluation_version is not None and evaluation_version != self._version:
-                # Guards against cross-version contamination within a batch.
-                return
             buckets = self._metrics.get(flag_key)
             if buckets is None:
                 if len(self._metrics) >= self._max_distinct_flags:
                     log.debug("dropping metrics due to max aggregator size")
                     return
                 buckets = self._metrics[flag_key] = {}
-            key = EvaluationMetricKey(variant, reason, error_code, timestamp_sec)
+            key = EvaluationMetricKey(
+                variant, reason, error_code, timestamp_sec, evaluation_version
+            )
             buckets[key] = buckets.get(key, 0) + 1
 
     def set_version(self, version: str | None) -> None:
-        """Records the latest config version. Version transitions are the
-        provider's responsibility; record() never mutates the version."""
+        """Records the flag set (config) version, sent as the batch-level
+        ``version``. Version transitions are the provider's responsibility;
+        record() never mutates the version."""
         with self._lock:
             if version is not None and version.strip():
                 self._version = version
