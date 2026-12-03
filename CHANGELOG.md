@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.4.0](https://github.com/Dynatrace/openfeature-provider-python/compare/v0.3.1...v0.4.0) (2026-12-03)
+
+
+### ✨ New Features
+
+* read provider config from environment variables (ref: AI-1638) ([#46](https://github.com/Dynatrace/openfeature-provider-python/issues/46)) ([614abc5](https://github.com/Dynatrace/openfeature-provider-python/commit/614abc54f0e3ab04eeb602d65d27380506cfe1f4))
+* send per-evaluation flag version in metrics ([#51](https://github.com/Dynatrace/openfeature-provider-python/issues/51)) ([addf26e](https://github.com/Dynatrace/openfeature-provider-python/commit/addf26e63b1aec0d0555ef03301e5f27ff2f7c2f))
+
+
+### 🐛 Bug Fixes
+
+* **deps:** bump semver from 3.0.4 to 3.1.3 ([#52](https://github.com/Dynatrace/openfeature-provider-python/issues/52)) ([5b5bfc4](https://github.com/Dynatrace/openfeature-provider-python/commit/5b5bfc415fb8362c7bb2b8d8c8337d8b1364520c))
+* e2e background steps adjustments ([#47](https://github.com/Dynatrace/openfeature-provider-python/issues/47)) ([e220147](https://github.com/Dynatrace/openfeature-provider-python/commit/e220147be586374de827adcb92cf87190ee5a9a8))
+
+
+### 🧹 Chore
+
+* **deps-dev:** bump mypy from 1.20.2 to 2.4.1 ([#40](https://github.com/Dynatrace/openfeature-provider-python/issues/40)) ([6ab6a01](https://github.com/Dynatrace/openfeature-provider-python/commit/6ab6a01fbae15d25a68221e67767d2e2ab420101))
+* **deps-dev:** bump pytest-bdd from 8.1.0 to 9.0.1 ([#41](https://github.com/Dynatrace/openfeature-provider-python/issues/41)) ([b0eb8e1](https://github.com/Dynatrace/openfeature-provider-python/commit/b0eb8e1e1dbb04ec77e28a43e0c4994e8278d8ce))
+* **deps-dev:** bump types-requests from 2.33.0.20260513 to 2.33.0.20261030 ([#42](https://github.com/Dynatrace/openfeature-provider-python/issues/42)) ([ada9cab](https://github.com/Dynatrace/openfeature-provider-python/commit/ada9cab0989e423c241103d75c265ab5e5d7ed98))
+* **deps-dev:** update uv-build requirement from ~=0.10.0 to &gt;=0.10,&lt;0.14 ([#43](https://github.com/Dynatrace/openfeature-provider-python/issues/43)) ([cc51bff](https://github.com/Dynatrace/openfeature-provider-python/commit/cc51bff95654811bf9d61cf6115f16b8f623d823))
+* **deps:** bump urllib3 from 2.7.0 to 2.8.0 ([#25](https://github.com/Dynatrace/openfeature-provider-python/issues/25)) ([4bb0c06](https://github.com/Dynatrace/openfeature-provider-python/commit/4bb0c0630b18bd45423e7cf9681ddede8f61989d))
+* drop alpha prerelease; release-as next minor ([#54](https://github.com/Dynatrace/openfeature-provider-python/issues/54)) ([e2aceef](https://github.com/Dynatrace/openfeature-provider-python/commit/e2aceef9faceef23db17403cd67a01895f8b7d0d))
+* fix ci dead-end if no releases ([#44](https://github.com/Dynatrace/openfeature-provider-python/issues/44)) ([9712671](https://github.com/Dynatrace/openfeature-provider-python/commit/9712671bc2e8e091e1d1288c7547e7895ba38a6c))
+
 ## [0.3.1](https://github.com/Dynatrace/openfeature-provider-python/compare/v0.3.0...v0.3.1) (2026-11-16)
 
 
