@@ -6,8 +6,6 @@ The provider evaluates flags in-process: on initialization it fetches your flag 
 
 Changes are picked up through a server-sent events (SSE) stream advertised in the flag configuration: a change notification triggers an immediate re-fetch, and polling every 10 minutes acts as a safety net. While the stream is unavailable or disabled, the provider polls every 10 seconds instead.
 
-> **Status:** Early alpha — not yet ready for production use.
-
 ## Installation
 
 ```bash
