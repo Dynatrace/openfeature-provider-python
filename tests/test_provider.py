@@ -16,6 +16,7 @@ from dynatrace.openfeature._cdn import (
 )
 from dynatrace.openfeature.options import DynatraceProviderOptions
 from dynatrace.openfeature.provider import (
+    _GRACE_PERIOD_S,
     _POLL_INTERVAL_S,
     _SSE_CONNECTED_POLL_INTERVAL_S,
 )
@@ -33,12 +34,13 @@ def _make_provider(
     grace_s: float = 60.0,
     poll_s: float = 600.0,
 ) -> DynatraceProvider:
-    return DynatraceProvider(
+    provider = DynatraceProvider(
         _KEY,
         fetcher=_fast_fetcher(),
         poll_interval_s=poll_s,
-        grace_period_s=grace_s,
     )
+    provider._grace_period_s = grace_s
+    return provider
 
 
 def _wait_for_state(
@@ -191,6 +193,7 @@ class TestPollIntervals:
         p = DynatraceProvider(_KEY)
         assert p._poll_interval_s == _POLL_INTERVAL_S
         assert p._sse_connected_poll_interval_s == _SSE_CONNECTED_POLL_INTERVAL_S
+        assert p._grace_period_s == _GRACE_PERIOD_S
         p.shutdown()
 
 

@@ -68,7 +68,6 @@ class DynatraceProvider(AbstractProvider):
         metrics_flusher: EvaluationMetricsFlusher | None = None,
         poll_interval_s: float = _POLL_INTERVAL_S,
         disable_sse: bool | None = None,
-        grace_period_s: float = _GRACE_PERIOD_S,
         metrics_flush_interval_s: float = _METRICS_FLUSH_INTERVAL_S,
     ) -> None:
         options = DynatraceProviderOptions.from_sdk_key(
@@ -90,7 +89,7 @@ class DynatraceProvider(AbstractProvider):
         self._poll_interval_s = poll_interval_s
         self._sse_connected_poll_interval_s = _SSE_CONNECTED_POLL_INTERVAL_S
         self._sse_enabled = not resolve_bool(disable_sse, ENV_SSE_DISABLED, False)
-        self._grace_period_s = grace_period_s
+        self._grace_period_s = _GRACE_PERIOD_S
         self._poller: PollingManager | None = None
         self._sse_manager: SseManager | None = None
         # true while the SSE stream is open; only selects the poll cadence

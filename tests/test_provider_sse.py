@@ -36,9 +36,9 @@ def _make_provider(
         fetcher=CdnFetcher(DynatraceProviderOptions.from_sdk_key(_KEY)),
         poll_interval_s=poll_s,
         disable_sse=disable_sse,
-        grace_period_s=grace_s,
     )
     provider._sse_connected_poll_interval_s = _CONNECTED_S
+    provider._grace_period_s = grace_s
     return provider
 
 
