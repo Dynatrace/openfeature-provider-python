@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.5.0](https://github.com/Dynatrace/openfeature-provider-python/compare/v0.4.0...v0.5.0) (2026-12-23)
+
+
+### ⚠ BREAKING CHANGES
+
+* remove grace_period_s and poll_interval_s ([#60](https://github.com/Dynatrace/openfeature-provider-python/issues/60))
+
+### 🐛 Bug Fixes
+
+* remove grace_period_s and poll_interval_s ([#60](https://github.com/Dynatrace/openfeature-provider-python/issues/60)) ([b267747](https://github.com/Dynatrace/openfeature-provider-python/commit/b26774754dbf7f7bfd499f85911c838054e84377))
+
+
+### 🧹 Chore
+
+* remove one-off release-as overrides ([#55](https://github.com/Dynatrace/openfeature-provider-python/issues/55)) ([d67da01](https://github.com/Dynatrace/openfeature-provider-python/commit/d67da013bb5e706c2be0024569556245e647b809))
+
 ## [0.4.0](https://github.com/Dynatrace/openfeature-provider-python/compare/v0.3.1...v0.4.0) (2026-12-03)
 
 
