@@ -48,12 +48,13 @@ def _fetcher() -> CdnFetcher:
 
 
 def _provider(flusher: _FakeFlusher | None = None) -> DynatraceProvider:
-    return DynatraceProvider(
+    provider = DynatraceProvider(
         _KEY,
         fetcher=_fetcher(),
-        poll_interval_s=600.0,
         metrics_flusher=flusher,  # type: ignore[arg-type]
     )
+    provider._poll_interval_s = 600.0
+    return provider
 
 
 class TestWiring:

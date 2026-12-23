@@ -17,7 +17,6 @@ from openfeature.flag_evaluation import FlagResolutionDetails, FlagValueType
 from openfeature.hook import Hook
 from openfeature.provider import AbstractProvider, Metadata, ProviderStatus
 
-from ._cdn import MAX_FETCH_DURATION_S as _MAX_FETCH_DURATION_S
 from ._cdn import CdnFetcher
 from ._cdn_config import extract_sse_url
 from ._env import ENV_SSE_DISABLED, resolve_bool
@@ -57,7 +56,7 @@ class DynatraceProvider(AbstractProvider):
     too; an SDK proxy or custom host typically serves both.
     """
 
-    def __init__(  # noqa: PLR0913 - public constructor with optional injectable seams
+    def __init__(
         self,
         sdk_key: str | None = None,
         *,
@@ -66,20 +65,12 @@ class DynatraceProvider(AbstractProvider):
         flagd_core: FlagdCore | None = None,
         fetcher: CdnFetcher | None = None,
         metrics_flusher: EvaluationMetricsFlusher | None = None,
-        poll_interval_s: float = _POLL_INTERVAL_S,
         disable_sse: bool | None = None,
-        grace_period_s: float = _GRACE_PERIOD_S,
         metrics_flush_interval_s: float = _METRICS_FLUSH_INTERVAL_S,
     ) -> None:
         options = DynatraceProviderOptions.from_sdk_key(
             sdk_key, config_origin=config_origin, metrics_origin=metrics_origin
         )
-        # providers.md 2.1: a poll must not outlive its interval; the bound is the whole fetch, not one request
-        if fetcher is None and poll_interval_s <= _MAX_FETCH_DURATION_S:
-            raise ValueError(
-                f"poll_interval_s ({poll_interval_s}s) must be greater than the "
-                f"maximum fetch duration ({_MAX_FETCH_DURATION_S:.2f}s)"
-            )
         if metrics_flush_interval_s <= 0:
             raise ValueError(
                 f"metrics_flush_interval_s ({metrics_flush_interval_s}s) must be positive"
@@ -87,10 +78,10 @@ class DynatraceProvider(AbstractProvider):
         self._options = options
         self._flagd_core = flagd_core or FlagdCore()
         self._fetcher = fetcher or CdnFetcher(options)
-        self._poll_interval_s = poll_interval_s
+        self._poll_interval_s = _POLL_INTERVAL_S
         self._sse_connected_poll_interval_s = _SSE_CONNECTED_POLL_INTERVAL_S
         self._sse_enabled = not resolve_bool(disable_sse, ENV_SSE_DISABLED, False)
-        self._grace_period_s = grace_period_s
+        self._grace_period_s = _GRACE_PERIOD_S
         self._poller: PollingManager | None = None
         self._sse_manager: SseManager | None = None
         # true while the SSE stream is open; only selects the poll cadence

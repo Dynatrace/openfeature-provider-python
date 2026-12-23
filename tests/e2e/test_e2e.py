@@ -697,12 +697,12 @@ def _register_provider_with_sdk(scenario: Scenario) -> None:
         config_origin=scenario.mock.origin,
         metrics_origin=scenario.mock.origin,
         metrics_flush_interval_s=METRICS_FLUSH_INTERVAL,
-        # the harness's shortened timings, so SSE scenarios finish in reasonable time
-        grace_period_s=GRACE_PERIOD,
         disable_sse=not scenario.sse_enabled,
     )
-    # fixed by the spec, so not a constructor parameter; set before set_provider() runs initialize()
+    # fixed by the spec, so not constructor parameters; the harness shortens them so SSE
+    # scenarios finish in reasonable time. Set before set_provider() runs initialize()
     scenario.provider._sse_connected_poll_interval_s = SSE_CONNECTED_POLL_INTERVAL
+    scenario.provider._grace_period_s = GRACE_PERIOD
     api.set_provider(scenario.provider, scenario.domain)
     # set_provider runs initialize inline and reports failure as PROVIDER_ERROR rather than raising
     status = scenario.client.get_provider_status()

@@ -23,7 +23,7 @@ log = logging.getLogger(__name__)
 
 REQUEST_TIMEOUT_S: float = 4.0
 
-#: worst-case wall time of a fetch (all attempts + backoff); stays under the shortest poll interval so two polls never overlap (providers.md 2.1); asserted in DynatraceProvider
+#: worst-case wall time of a fetch (all attempts + backoff); stays under the shortest poll interval so two polls never overlap (providers.md 2.1); asserted in tests
 MAX_FETCH_DURATION_S: float = REQUEST_TIMEOUT_S * MAX_ATTEMPTS + MAX_BACKOFF_S
 
 _DEFAULT_RETRY_AFTER_MS: float = 60_000.0
