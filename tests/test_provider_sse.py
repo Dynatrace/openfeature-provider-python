@@ -34,9 +34,9 @@ def _make_provider(
     provider = DynatraceProvider(
         _KEY,
         fetcher=CdnFetcher(DynatraceProviderOptions.from_sdk_key(_KEY)),
-        poll_interval_s=poll_s,
         disable_sse=disable_sse,
     )
+    provider._poll_interval_s = poll_s
     provider._sse_connected_poll_interval_s = _CONNECTED_S
     provider._grace_period_s = grace_s
     return provider
@@ -190,7 +190,8 @@ class TestSseStartup:
 
     def test_superseded_init_opens_no_stream(self, sse_server: SseServer) -> None:
         fetcher = _BlockingFetcher(_flag_config(sse_server.url))
-        provider = DynatraceProvider(_KEY, fetcher=fetcher, poll_interval_s=600.0)
+        provider = DynatraceProvider(_KEY, fetcher=fetcher)
+        provider._poll_interval_s = 600.0
         init_thread = threading.Thread(target=provider.initialize)
         init_thread.start()
         assert fetcher.fetch_started.wait(timeout=5.0)

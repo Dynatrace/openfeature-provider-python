@@ -37,8 +37,8 @@ def _make_provider(
     provider = DynatraceProvider(
         _KEY,
         fetcher=_fast_fetcher(),
-        poll_interval_s=poll_s,
     )
+    provider._poll_interval_s = poll_s
     provider._grace_period_s = grace_s
     return provider
 
@@ -175,15 +175,6 @@ class TestInitialize:
 
 
 class TestPollIntervals:
-    def test_rejects_poll_interval_below_max_fetch_duration(self) -> None:
-        # The default 10s interval must stay above the 8.12s worst-case fetch.
-        with pytest.raises(ValueError, match="maximum fetch duration"):
-            DynatraceProvider(_KEY, poll_interval_s=MAX_FETCH_DURATION_S)
-
-    def test_accepts_poll_interval_above_max_fetch_duration(self) -> None:
-        p = DynatraceProvider(_KEY, poll_interval_s=MAX_FETCH_DURATION_S + 0.01)
-        p.shutdown()
-
     def test_both_default_cadences_exceed_the_max_fetch_duration(self) -> None:
         # providers.md 2.1: a poll must not outlive its interval
         assert _POLL_INTERVAL_S > MAX_FETCH_DURATION_S
@@ -461,7 +452,8 @@ class TestInitShutdownRace:
 
     def test_shutdown_during_initialize_is_not_overwritten(self) -> None:
         fetcher = _BlockingFetcher(_FIXTURE.read_text())
-        p = DynatraceProvider(_KEY, fetcher=fetcher, poll_interval_s=600.0)
+        p = DynatraceProvider(_KEY, fetcher=fetcher)
+        p._poll_interval_s = 600.0
 
         init_thread = threading.Thread(target=p.initialize)
         init_thread.start()
